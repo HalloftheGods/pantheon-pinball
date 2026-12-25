@@ -1,0 +1,290 @@
+:root {
+  --ink: #0b0718;
+  --panel: rgb(14 9 30 / 92%);
+  --line: #d99a35;
+  --text: #fff4e2;
+  --quiet: #b3a9c9;
+  --storm: #62c9ff;
+  --sun: #ffb03a;
+  --under: #cf86ff;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--ink);
+  overscroll-behavior: none;
+}
+
+body {
+  color: var(--text);
+  font: 400 1rem/1.45 Silkscreen, ui-monospace, monospace;
+  -webkit-tap-highlight-color: transparent;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+}
+
+button {
+  padding: 0.5rem 0.9rem;
+  color: var(--text);
+  font: inherit;
+  background: var(--panel);
+  border: 2px solid #4c3579;
+  cursor: pointer;
+}
+
+button:hover,
+button[aria-expanded='true'] {
+  border-color: var(--line);
+}
+
+:focus-visible {
+  outline: 3px solid var(--storm);
+  outline-offset: 2px;
+}
+
+.play {
+  color: #2a1408;
+  font-weight: 700;
+  background: linear-gradient(#ffe08a 0 45%, #f0a63c 45% 100%);
+  border-color: #fff0ab;
+}
+
+.title {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+  background: radial-gradient(ellipse at center, rgb(8 4 20 / 78%), rgb(8 4 20 / 30%) 70%, transparent);
+}
+
+.title h1 {
+  display: grid;
+  margin: 0;
+  font-size: clamp(2.6rem, 10vw, 7.5rem);
+  line-height: 0.9;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.title h1 span {
+  display: block;
+  padding: 0 0.08em;
+  color: transparent;
+  background: linear-gradient(#fffbe8 0 38%, #ffd25e 38% 58%, #e58b2c 58% 100%);
+  background-repeat: no-repeat;
+  background-clip: text;
+  filter: drop-shadow(0 0.05em 0 #5a2413) drop-shadow(0 0 0.25em rgb(255 150 50 / 55%));
+}
+
+.title h1 small {
+  color: var(--storm);
+  font-size: 0.42em;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+  text-shadow: 0 0 0.5em rgb(98 201 255 / 70%);
+}
+
+.title .play {
+  padding: 0.7rem 3rem;
+  font-size: 1.6rem;
+}
+
+.title nav,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+}
+
+.title footer,
+.quiet {
+  color: var(--quiet);
+  font-size: 0.85rem;
+}
+
+.cover {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  padding: 1rem;
+  overflow-y: auto;
+  background: rgb(8 4 20 / 62%);
+}
+
+.panel {
+  width: min(36rem, 100%);
+  padding: 1rem 1.25rem;
+  background: var(--panel);
+  border: 2px solid var(--line);
+}
+
+.cover .panel {
+  display: grid;
+  gap: 0.9rem;
+  margin: auto;
+  text-align: center;
+}
+
+.panel h2,
+.panel p {
+  margin: 0;
+}
+
+.final {
+  color: var(--sun);
+  font-size: clamp(1.8rem, 8vw, 3.2rem);
+  line-height: 1.1;
+}
+
+.how {
+  display: grid;
+  gap: 0.8rem;
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.how dl {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.how dt {
+  font-weight: 700;
+}
+
+.how dd {
+  margin: 0;
+}
+
+.how .storm dt {
+  color: var(--storm);
+}
+
+.how .sun dt {
+  color: var(--sun);
+}
+
+.how .under dt {
+  color: var(--under);
+}
+
+.how table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.how th {
+  font-weight: 400;
+  text-align: left;
+}
+
+.how td,
+.how th {
+  padding: 0.15rem 0.5rem 0.15rem 0;
+}
+
+.how td {
+  color: var(--quiet);
+}
+
+.settings {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.settings label {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.settings .check {
+  justify-content: flex-start;
+}
+
+.settings input {
+  accent-color: var(--sun);
+}
+
+.scores {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scores li {
+  display: flex;
+  justify-content: space-between;
+}
+
+form {
+  display: grid;
+  gap: 0.8rem;
+}
+
+form input {
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.5rem;
+  color: var(--sun);
+  font: inherit;
+  font-size: 1.5rem;
+  text-align: center;
+  text-transform: uppercase;
+  background: #000;
+  border: 2px solid #4c3579;
+}
+
+.pause {
+  position: fixed;
+  top: max(0.6rem, env(safe-area-inset-top));
+  right: max(0.6rem, env(safe-area-inset-right));
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.75rem;
+  opacity: 0.6;
+}
+
+.pause:hover {
+  opacity: 1;
+}
+
+.pause i {
+  width: 0.35rem;
+  height: 1.1rem;
+  background: var(--text);
+}
+
+.failure {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(30rem, 90%);
+  height: fit-content;
+}
